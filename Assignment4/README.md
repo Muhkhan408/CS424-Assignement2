@@ -1,6 +1,6 @@
 # Assignment 4: Findings
 
-**Menu Explorer**, a linked visual analytics interface for the 98 menu items from 7 restaurants we collected in Assignment 1. Open [`app/index.html`](app/index.html) in a browser to use it ([Run it](#run-it)).
+**Menu Explorer**, a linked visual analytics interface for the 98 menu items from 7 restaurants we collected in Assignment 1. Open [`app/index.html`](app/index.html) in a browser to use it (Have to download it locally).
 
 **Contents:** [Task 1](#task-1-final-visual-analytics-interface) · [Task 2](#task-2-investigating-the-data) · [Task 3](#task-3-evolution-of-the-project) · [Task 4](#task-4-development-process-and-individual-contributions) · [Extra credit](#extra-credit-interactive-clustering-of-size-and-density)
 
