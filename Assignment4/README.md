@@ -263,4 +263,39 @@ view.addEventListener("click", function (evt, item) {
 **How our approach changed:** from ranking to explaining; from averages to individual items; from sketches made before seeing the data to designs shaped by it; from "is interaction better?" to "can people find and use it?"; from one view per question to linked views.
 
 ---
+## Extra credit: interactive clustering of size and density
 
+**What it adds.** An "Analytics" group in the filter panel: **k-means** with an adjustable **k (2 to 6)**, which creates groups from the data instead of the groups we defined (type, restaurant).
+
+**Link to our questions.** It extends Q2. Features are the two quantities behind Q2, serving size and calories per 100 g, each standardised. Sugar, protein, price and type are **not** used, so we can ask whether size-and-density groups also say something about Q3, Q4 and restaurant type.
+
+**Integration** (`app/app.js`: `kmeansOnce`, `silhouette`, `clusterModel`, `renderClusters`)
+- Clusters use the items that pass the filters, so presets, checkboxes and sliders change them.
+- All charts recolor by cluster; crosses label each cluster's mean on the size chart; a table lists size, medians and type mix. Clicking a row selects that cluster in every view (combinable with a brush).
+- **Verifying the output:** the table shows contents, tooltips show each dot's cluster, and a **silhouette score** is shown for every k (below about 0.25 means no clear structure, Kaufman and Rousseeuw's rule of thumb). Start is k-means++ with 60 restarts and a fixed seed, so the same filters always give the same clusters; clusters are numbered by mean serving.
+- `scripts/extra_credit.py` checks the interface against scikit-learn: same partitions and silhouette scores for k = 2 to 5; at k = 6 the two find slightly different solutions (2 items differ, silhouette 0.42 for both).
+
+![All items, k = 3](screenshots/extra/clusters_k3.png)
+
+### Example: size and density alone separate the desserts
+
+*Question.* Grouping items only by size and density, what groups appear, and do they match Q4 (hidden sugar) and restaurant type? *Process.* k = 3 (highest silhouette, 0.51; k = 2 is 0.50, k = 4 is 0.45), desserts shown in the sugar chart, each cluster row clicked.
+
+| Cluster | Items | Median serving | Median cal / 100 g | Median calories | Median sugar | Types (FF / FC / CD) |
+|---|---|---|---|---|---|---|
+| C1 small, dense | 9 | 180 g | 486 | 720 | **50 g** | 2 / 2 / 5 |
+| C2 small to medium, light | 51 | 190 g | 252 | 470 | 5 g | 37 / 8 / 6 |
+| C3 large | 38 | 575 g | 173 | 985 | 10.5 g | 3 / 16 / 19 |
+
+- **C1 is almost all desserts:** 8 of 9 (Brownie, Cookie, Molten Chocolate Cake, Cheesecake, Tiramisu, ...); the ninth is the corrected Black Bean Burrito. Cluster explains **36% of the variance in sugar**, more than for calories (26%) or protein per dollar (16%), although sugar was not used. Here, high density mostly goes with desserts.
+- **C3 is the large-portion group:** 19 of the 29 items of 1,000+ calories (C1 has 4, C2 has 6), as in Finding 1. The two Cheesecake Factory sugar outliers of Finding 4 are in C3, not C1: large, not dense, matching their low sugar per 100 g.
+- **Clusters are not types:** C2 holds 37 of 42 Fast Food items but also 8 Fast Casual and 6 Casual Dining; C3 has 3 Fast Food items (e.g. the Wendy's Frosty). This supports the unresolved question in Task 2.
+
+![Cluster C1 selected, desserts shown in the sugar chart](screenshots/extra/cluster_c1_selected.png)
+
+### Limitations
+
+- Two standardised features; serving size is right-skewed, so large items have strong influence. Other features would give other groups.
+- k-means assumes round, similar-sized groups and always returns k clusters. A silhouette of 0.51 is moderate and k = 2, 3, 5 are close (0.50, 0.51, 0.47), so k = 3 is reasonable, not unique. Small clusters (C1 has 9 items) change when one item moves.
+- Filters change the clusters, so a cluster number is not comparable across filter settings.
+- Description, not prediction: we named the clusters after reading the table, and "8 of 9 are desserts" is an observation on 98 items from 7 restaurants. No held-out validation; we only checked the implementation against scikit-learn.
