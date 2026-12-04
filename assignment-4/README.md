@@ -280,6 +280,39 @@ view.addEventListener("click", function (evt, item) {
 
 ### Individual contributions
 
+**How we worked.** We built every part of this project together, in person, mostly at our apartment, on mostly one computer, and then pushed the files to GitHub. Working side by side meant that each assignment was divided by *focus* (who led which piece), while ideas, decisions and testing were shared. We checked each other's work as we went, so both of us can explain every part of the project. We consider our contributions equal. This still meets the assignment's criteria: it asks that contributions be visible through commits **and supporting documentation**, so for each assignment we give the division of work below and point to the files and commits that show it. Because we worked at one computer, the commit history shows who *pushed* files, which is not always who led the work; the table and the write-ups record the latter. We also describe our process in the [Assignment 1 write-up](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/blob/main/Writeup.docx.pdf) (Task 7, Collaboration).
+
+| Assignment | Muhammad Asjad Khan | Omais Ahmed | Supporting evidence |
+|---|---|---|---|
+| **A1** Data and sketches | Collected the data for his half of the seven restaurants (searching online and visiting restaurants); drew half of the sketches | Collected the data for his half of the restaurants; drew half of the sketches | A1 commits [`8809b38`](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commit/8809b38), [`7c25381`](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commit/7c25381) (Muhkhan408) and [`ba08107`](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commit/ba08107), [`fea2a28`](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commit/fea2a28) (Omais); `ArtifactExampleRawData/`, `AllSketches.pdf`, A1 write-up Task 7 |
+| **A2** Data and plots | Explored the data (exploratory data analysis); added the interaction and the linked views | Cleaned the data (missing values) and aggregated it; implemented the visual alternatives | `Assignment_2.ipynb` (A2 history), `writeup.md`, `corrections_log.csv`, `menu_clean.csv` |
+| **A3** Evaluation | Built the interactive version and wrote its question; analysed completion time | Built the static version and wrote its question; produced summary statistics and the task-accuracy visualization | `assignment3/report.md`, `assignment3/notebooks/`, `assignment3/results_figures/`, `assignment3/visualizations/` |
+| **A3** Study sessions | Ran the evaluation with participants at school, together | Ran the evaluation with participants at school, together | A3 report (procedure and participants) |
+| **A4** Final interface, findings, report | Built together at the apartment; pushed the files listed below | Built together at the apartment; pushed the files listed below | Commits below; `assignment-4/` |
+
+Assignments 2 and 3 were pushed from one account (Muhkhan408), since that is where we worked, so the commits for those assignments carry one name; the division of work above is documented in the write-ups and files listed.
+
+**Assignment 4 commits** (the work was done together at the apartment; each row shows who pushed which files):
+
+| Pushed by | Files | Commits |
+|---|---|---|
+| Omais Ahmed | `menu_clean.csv` (data) | [`55d2f31`](https://github.com/Muhkhan408/CS424-Assignement2/commit/55d2f31) |
+| Omais Ahmed | `app/app.js` (interface code) | [`ebadc4e`](https://github.com/Muhkhan408/CS424-Assignement2/commit/ebadc4e) |
+| Omais Ahmed | `scripts/build_data.py`, `scripts/reproduce_findings.py` | [`c13ca03`](https://github.com/Muhkhan408/CS424-Assignement2/commit/c13ca03) |
+| Omais Ahmed | 20 evolution images and 6 Task 2 evidence images | [`355b0e1`](https://github.com/Muhkhan408/CS424-Assignement2/commit/355b0e1), [`5be594e`](https://github.com/Muhkhan408/CS424-Assignement2/commit/5be594e) |
+| Omais Ahmed | README: project details and run instructions, Task 3 (evolution), extra credit (clustering) | [`d3fcc91`](https://github.com/Muhkhan408/CS424-Assignement2/commit/d3fcc91), [`000efe1`](https://github.com/Muhkhan408/CS424-Assignement2/commit/000efe1), [`66dbe6a`](https://github.com/Muhkhan408/CS424-Assignement2/commit/66dbe6a) |
+| Muhammad Asjad Khan | `app/index.html`, `app/style.css`, `app/data.js`, `requirements.txt` | [`aec2527`](https://github.com/Muhkhan408/CS424-Assignement2/commit/aec2527), [`09d3bbb`](https://github.com/Muhkhan408/CS424-Assignement2/commit/09d3bbb), [`c08a6e5`](https://github.com/Muhkhan408/CS424-Assignement2/commit/c08a6e5) |
+| Muhammad Asjad Khan | `scripts/findings.py`, `scripts/extra_credit.py` | [`029e78d`](https://github.com/Muhkhan408/CS424-Assignement2/commit/029e78d) |
+| Muhammad Asjad Khan | before/after and extra-credit screenshots | [`d6e9c63`](https://github.com/Muhkhan408/CS424-Assignement2/commit/d6e9c63) |
+| Muhammad Asjad Khan | README: Tasks 1 and 2 and later edits | [`fadc4c8`](https://github.com/Muhkhan408/CS424-Assignement2/commit/fadc4c8), [`0809665`](https://github.com/Muhkhan408/CS424-Assignement2/commit/0809665), [`f694127`](https://github.com/Muhkhan408/CS424-Assignement2/commit/f694127), [`2734415`](https://github.com/Muhkhan408/CS424-Assignement2/commit/2734415) |
+| Muhammad Asjad Khan | Final reorganisation into `assignment-4/` | [`d04b393`](https://github.com/Muhkhan408/CS424-Assignement2/commit/d04b393) |
+
+On Dec 3 we reorganised the folder: we deleted the first `Assignment4/` upload and re-uploaded everything as `assignment-4/`, because the interface did not open correctly from the first upload. The commits above, from the first upload, remain in the history; the final folder therefore shows one uploader in its file history. Full lists: [commit history of the A2 to A4 repository](https://github.com/Muhkhan408/CS424-Assignement2/commits/main) and [Assignment 1 repository](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commits/main).
+
+![GitHub contributors page for the A2 to A4 repository: Muhkhan408 38 commits, CodeOA 27 commits](screenshots/contributors_insights.png)
+
+*GitHub's contributors page for the A2 to A4 repository (CodeOA is Omais Ahmed's account). Commit counts count uploads, which for us reflects who pushed files at the shared computer, not how much work each person did.*
+
 
 ---
 
