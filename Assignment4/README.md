@@ -206,6 +206,57 @@ Before/after images are in Task 1. We ran no A4 study, so these changes address 
 
 **New questions:** Is type a real driver or just our restaurants (needs at least five per type)? Where does the sugar in large entrees come from (we have totals only)? Does protein per dollar still stand out once calories are considered? Do results hold with full menus and prices from several locations?
 
+## Task 4: Development process and individual contributions
+
+### Challenge 1: Linking the brush to the other charts
+
+**Problem.** Dragging a box on the size chart must update all four views. Our first version called `update()` from the `brush` signal listener; Vega failed with a "Dataflow already running" error and the charts stopped updating.
+**Why hard.** The listener fires *inside* the dataflow run the drag started, and we pushed data into the same view then. The error does not name the cause and depended on drag speed.
+**Attempts.** Re-embedding every chart per brush change flickered and lost the box; a synchronous `view.run()` gave the same error. What worked: the listener only stores the box in the shared `state`, and the redraw is deferred.
+
+```js
+function brushListener(_n, value) {
+  const bx = value && value.serving_g, by = value && value.calories;
+  const valid = bx && by && bx[1] > bx[0] && by[1] > by[0];
+  state.brush = valid ? { x: bx.slice(), y: by.slice() } : null;
+  setTimeout(update, 0);   // leave the brush's own dataflow run before redrawing the charts
+}
+// update(): view.change(name, vega.changeset().remove(vega.truthy).insert(rows)); view.runAsync();
+```
+
+**Evidence and limits.** Code: `app/app.js` (`brushListener`, `update`). We did not save a screenshot of the original error, and the old version does not fail reliably when replayed in headless Chromium, so we cannot show it. Clearing the brush still rebuilds the size chart (`clearBrush`); we found no reliable way to reset the box in place. **Learned:** never change a view from its own signal listener; derive every chart from one `state` and redraw after the run.
+
+### Challenge 2: The brush box swallowed clicks, so items inside it could not be pinned
+
+**Problem.** Clicking a dot pins it, but after drawing a brush, clicks on dots inside the box did nothing.
+**Why hard.** The brush rectangle sits above the dots and receives the click, so Vega never reports the dot underneath, and these are the items users want to pin.
+**Attempts.** Moving the dot layer above the brush broke dragging; disabling the brush on click lost the selection. Fix: with no dot hit and a brush present, convert the pointer to chart coordinates and pin the nearest visible dot within 10 px.
+
+```js
+view.addEventListener("click", function (evt, item) {
+  if (item && item.datum && item.datum.id !== undefined) return;   // a dot was hit directly
+  if (!state.brush) return;
+  const o = view.origin(), sx = view.scale("x"), sy = view.scale("y");
+  const px = evt.offsetX - o[0], py = evt.offsetY - o[1];
+  let best = null, bd = 10;
+  window.MENU.forEach(d => {
+    if (!isActive(d) || !inBrush(d)) return;
+    const dist = Math.hypot(sx(d.serving_g) - px, sy(d.calories) - py);
+    if (dist < bd) { bd = dist; best = d; }
+  });
+  if (best) togglePin(best.id);
+});
+```
+
+**Evidence.** The same brush and click on the version without the handler (left, no pin) and the final version (right, pinned):
+
+![Click inside the brush, before and after](screenshots/evolution/t4_click_before_after.png)
+
+**Limits.** The 10 px radius is our choice; where dots overlap, the nearest is pinned. **Learned:** a declarative chart hides layering details; reading the scales fixed it, and selecting and pinning need separate paths.
+
+**Other issues.** The pinned table clipped the card (nine columns): shorter headers, smaller padding, wider column (`style.css`). In Curio (A3 extra credit) the brush linked nothing because the edge was a data edge; it needed an interaction edge between `in`/`out` handles (`assignment3/curio/menu_density_explorer.json`).
+
+
 **How our approach changed:** from ranking to explaining; from averages to individual items; from sketches made before seeing the data to designs shaped by it; from "is interaction better?" to "can people find and use it?"; from one view per question to linked views.
 
 ---
