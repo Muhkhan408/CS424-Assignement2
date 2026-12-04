@@ -309,7 +309,7 @@ Assignments 2 and 3 were pushed from one account (Muhkhan408), since that is whe
 
 On Dec 3 we reorganised the folder: we deleted the first `Assignment4/` upload and re-uploaded everything as `assignment-4/`, because the interface did not open correctly from the first upload. The commits above, from the first upload, remain in the history; the final folder therefore shows one uploader in its file history. Full lists: [commit history of the A2 to A4 repository](https://github.com/Muhkhan408/CS424-Assignement2/commits/main) and [Assignment 1 repository](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations/commits/main).
 
-![GitHub contributors page for the A2 to A4 repository: Muhkhan408 38 commits, CodeOA 27 commits](screenshots/contributors_insights.png)
+![GitHub contributors page for the A2 to A4 repository: Muhkhan408 38 commits, CodeOA 27 commits](https://github.com/Muhkhan408/CS424-Assignement2/blob/main/assignment-4/screenshots/commitHistory.JPG)
 
 *GitHub's contributors page for the A2 to A4 repository (CodeOA is Omais Ahmed's account). Commit counts count uploads, which for us reflects who pushed files at the shared computer, not how much work each person did.*
 
