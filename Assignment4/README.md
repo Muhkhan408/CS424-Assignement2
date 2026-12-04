@@ -68,5 +68,63 @@ assignment-4/
             extra_credit.py (checks k-means vs scikit-learn, screenshots; scikit-learn, playwright)
   screenshots/  before/after images; task2/, evolution/, extra/
 ```
+## Task 2: Investigating the data
+
+Numbers were read from the interface and recomputed by [`scripts/findings.py`](scripts/findings.py); [`scripts/reproduce_findings.py`](scripts/reproduce_findings.py) replays the steps and saves the screenshots in `screenshots/task2/`. Types combine only two or three restaurants each, so type results describe *these* restaurants.
+
+### Finding 1: Calories follow portion size, not density (Q2)
+
+**Question.** Are high-calorie items high because they are dense or because they are large? Is Fast Food the densest type?
+**Process.** Read density from the dotted lines; set *Calories of at least* to 1,000 and read the Summary (29 items); compared the *Fast Food* and *Casual Dining* presets.
+**Finding.** Items with 1,000+ calories are big, not dense: median serving 550 g vs 261 g for all items, median density 228 cal per 100 g, the same as all 98 items. 19 of the 29 weigh 450 g or more; only one is Fast Food. Serving size and calories correlate at r = 0.77, size and density at r = -0.39, density and calories at r = 0.18. Fast Food is the *densest* type but its items have far fewer calories because they are much smaller.
+
+| Type (items) | Median serving | Median calories | Median cal per 100 g | Items of 1,000+ cal |
+|---|---|---|---|---|
+| Fast Food (42) | 175 g | 402 | 245 | 2% |
+| Fast Casual (26) | 500 g | 828 | 187 | 38% |
+| Casual Dining (30) | 400 g | 1,035 | 208 | 60% |
+
+![Items with at least 1,000 calories](screenshots/task2/f1_calories_at_least_1000.png)
+![Fast Food (left) and Casual Dining (right)](screenshots/task2/f1_fast_food_vs_casual_dining.png)
+
+**Interpretation and limits.** A Casual Dining item has 2.6× the calories of a Fast Food one because it is 2.3× larger (400 g vs 175 g), although 15% less dense. Dense items (300+ cal per 100 g) exist in every type (5 FF, 5 FC, 9 CD), so density is not a type trait. Serving sizes are as listed (people share plates); only one Fast Food item reaches 1,000 calories.
+
+### Finding 2: Restaurants differ far more in how much they serve than in what the food is made of (Q1)
+
+**Question.** Do types differ in what their food is made of, or only in how much they serve?
+**Process.** Read the Composition view for all seven restaurants (bars = share of calories, right number = median serving), then each type via the presets. Type shares pool all items of a type (`findings.py`).
+**Finding.** Every restaurant gets 41% to 52% of calories from fat, 32% to 44% from carbs, 14% to 19% from protein. Types differ by only 0.9 points (protein), 5.0 (carbs), 5.5 (fat), while median servings differ 2.9× between types (175 to 500 g) and 4.0× between restaurants (156 to 620 g). The differences that exist split restaurants into two groups that ignore type: Chipotle, McDonald's, Taco Bell (41% to 44% fat, 41% to 44% carbs) vs Cheesecake Factory, Panera, Chili's, Wendy's (49% to 52% fat, 32% to 34% carbs).
+
+![Composition view, all restaurants](screenshots/task2/f2_composition.png)
+
+**Interpretation and limits.** Types differ mostly in how much they serve, with a modest, restaurant-specific fat difference; type is a poor predictor of composition. Shares use listed grams (4/4/9 kcal), ignoring fiber, alcohol and rounding, and pooled shares weigh large items more.
+
+### Finding 3: Protein per dollar depends on the item far more than on the restaurant (Q3)
+
+**Question.** Is the best protein value a property of the restaurant or of the item?
+**Process.** Compared the median ticks across restaurants with the spread of dots in each row; pinned the best-value item of several restaurants and the best Cheesecake Factory item in the Pinned table.
+**Finding.** Restaurant medians run from 1.3 (Cheesecake Factory) to 3.8 (Chipotle), a gap of 2.4 g per dollar, but a typical restaurant's own items span 4.3, and the restaurant explains only 16% of the variance. Nine items reach 5+ g per dollar, in five of seven restaurants (Wendy's 4, Chipotle 2, McDonald's, Panera, Taco Bell 1 each). The two best are opposites: Wendy's Crispy Chicken Sandwich (20 g for $2.67, 160 g) and Panera's Caesar Salad with Chicken (86 g for $11.49, 1,640 calories), both 7.5. Cheesecake Factory is the one clear restaurant effect: its best item (Fish & Chips, 3.2) is below the *median* of Wendy's (3.5) and Chipotle (3.8). Price follows size (r = 0.70); protein per dollar barely does (r = 0.22).
+
+![Value view and pinned items](screenshots/task2/f3_value_and_pins.png)
+
+**Interpretation and limits.** Choose the item, not the restaurant (Cheesecake Factory excepted). High value is not healthy: the Caesar Salad ties for first at 1,640 calories. Prices are one location and time; each restaurant has only 12 to 15 items; Wendy's range starts at 0 (one item has no protein).
+
+### Finding 4: Sugar in non-sweet items sits in a few very large entrees, mostly at Cheesecake Factory (Q4)
+
+**Question.** Which non-sweet items have dessert-level sugar, and is it because they are sweet or big?
+**Process.** In the Sugar view (desserts left out, line at the median dessert, 46 g) we pinned the top bars and the Hotcakes and read serving, sugar and sugar per 100 g. The median dessert's 27.5 g per 100 g comes from `findings.py`.
+**Finding.** Two Cheesecake Factory entrees exceed the median dessert: Jamaican Black Pepper Shrimp (70 g, third highest of all 98 items, more than 13 of 15 desserts) and Chinese Chicken Salad (63 g). They are not sweet per bite: at 665 g and 600 g they hold 10.5 g per 100 g vs 27.5 g for the median dessert. The Hotcakes (45 g) are the sweetest per bite of the eight non-sweet items above the 21.5 g limit from A2 (18.0 g per 100 g). Five of those eight are Cheesecake Factory's (5 of its 12 non-sweet items). Seven of the eight weigh 450 g or more, but only 7 of the 30 non-sweet items that large exceed the limit, so size alone does not explain them.
+
+![Sugar view and pinned items](screenshots/task2/f4_sugar_and_pins.png)
+
+**Interpretation and limits.** Ordering the shrimp gives more sugar than most desserts without tasting like dessert; per item (what is eaten) and per 100 g give different answers. We have totals only, no ingredients, so we cannot say where the sugar comes from. 15 desserts, 83 other items.
+
+### Unresolved: is restaurant type a real driver, or only the restaurants we picked?
+
+**Process.** Clicked the *Fast Casual* preset and read the per-restaurant Summary and Value view. The two Fast Casual restaurants disagree more than the types do: median cal per 100 g is 172 (Chipotle) vs 283 (Panera), a gap of 111, whereas the type medians are 245, 187, 208; median protein per dollar is 3.8 vs 2.4. Fast Food (220 to 248) and Casual Dining (200 to 228) are more consistent, but with two or three restaurants per type a type effect cannot be separated from a restaurant effect. It would need at least five restaurants per type, complete menus and prices from several locations.
+
+![Fast Casual: Chipotle and Panera](screenshots/task2/unresolved_fast_casual.png)
 
 ---
+
+
