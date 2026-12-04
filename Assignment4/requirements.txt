@@ -1,6 +1,0 @@
-# Only needed for the analysis scripts in scripts/. The interface itself (app/index.html) needs nothing installed.
-pandas>=2.0
-numpy>=1.26
-scikit-learn>=1.3      # scripts/extra_credit.py
-playwright>=1.40       # scripts/reproduce_findings.py, scripts/extra_credit.py (optional)
-pillow>=10.0           # same
