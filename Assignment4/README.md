@@ -126,5 +126,87 @@ Numbers were read from the interface and recomputed by [`scripts/findings.py`](s
 ![Fast Casual: Chipotle and Panera](screenshots/task2/unresolved_fast_casual.png)
 
 ---
+## Task 3: Evolution of the project
 
+Earlier work: [A1 repo](https://github.com/Muhkhan408/CS424---Assignment-1-Collecting-data-and-sketching-visualizations) (write-up, `AllSketches.pdf`) and [A2/A3 repo](https://github.com/Muhkhan408/CS424-Assignement2). Artifacts are in `screenshots/evolution/`.
+
+**A1** 98 items, 4 questions, 6 sketches + 2 refined → **A2** cleaned data, 3 plot directions, a linked Plotly view → **A3** study with 10 participants, Curio prototype → **A4** four linked views for all four questions.
+
+### (a) Questions and data
+
+Our first questions were rankings (which restaurant has the most protein or calories). With the full data we saw that rankings hide context, so we asked four questions about relationships and unexpected patterns, and sharpened each after exploring in A2:
+
+| A1 question | After A2 exploration | A4 wording |
+|---|---|---|
+| Q1 How do calories, protein, sodium differ by type? | Totals track size (median calories 402/828/1,035 by type, per 100 g 245/187/207): separate *portion* from *composition* | Different food, or only different portions? |
+| Q2 How does serving size relate to calories? | Focus on *density* | Large or dense? |
+| Q3 How does price relate to protein? | Price mostly reflects size: use *protein per dollar* | Where is protein per dollar highest? |
+| Q4 How is sugar distributed by category? | Averages hide items: look at *individual items* | Which non-sweet items reach dessert-level sugar? |
+
+Sodium, dietary type and main ingredient are not used in the final interface. The 14 attributes did not change after the pilot; A2 added per-100 g columns, protein per dollar and six food groups, and corrected one value (Black Bean Burrito 50 → 380 calories, in `corrections_log.csv`). No data was added after A2.
+
+| A1 data dictionary | Raw source (Panera) | A2: type vs restaurant | A2: sugar by group |
+|---|---|---|---|
+| ![](screenshots/evolution/a1_data_dictionary.png) | ![](screenshots/evolution/a1_raw_panera_source.png) | ![](screenshots/evolution/fig4_type_vs_restaurant.png) | ![](screenshots/evolution/fig6_sugar_by_group.png) |
+
+The last two A2 plots moved Q1 to portion-vs-composition and Q4 to items.
+
+### (b) Visualization design
+
+| Idea | A1 sketch | What happened | Final view |
+|---|---|---|---|
+| Size vs calories | Sketch 2, Refined 1 (density guide lines) | Worked; guide lines separate size from density | Size vs density, plus brush and sliders |
+| Sugar | Sketch 3 heatmap, Refined 2 matrix | **Failed on real data**: empty cells, cells with 1 to 3 items, and the Sweet row (25 to 75 g) takes the whole color scale. Replaced by item dots, then ranked bars | Hidden sugar: top 12 items |
+| Price vs protein | Sketch 4 | Replaced by protein per dollar | Value view |
+| Composition | Sketch 6 (average bars), Sketch 5 (radar) | Averages hid the portion effect; radar never built | Composition view |
+| Distributions | Sketch 1 | Exploration only | not used |
+
+| A1 Sketch 3: heatmap | A1 Refined 1 | A1 Refined 2 |
+|---|---|---|
+| ![](screenshots/evolution/a1_sketch3_heatmap.png) | ![](screenshots/evolution/a1_refined1_density_lines.png) | ![](screenshots/evolution/a1_refined2_sugar_matrix.png) |
+
+Other sketches: [1](screenshots/evolution/a1_sketch1_strip.png), [2](screenshots/evolution/a1_sketch2_size_calories.png), [4](screenshots/evolution/a1_sketch4_price_protein.png), [6](screenshots/evolution/a1_sketch6_small_multiples.png). The sugar view changed three times in A2:
+
+| Heatmap (abandoned) | Item dots | Ranked bars | Marks link views | A2 end state |
+|---|---|---|---|---|
+| ![](screenshots/evolution/fig9_directionC_heatmap_attempt.png) | ![](screenshots/evolution/fig10_directionC_sugar_items.png) | ![](screenshots/evolution/fig13_iteration1_ranked.png) | ![](screenshots/evolution/fig14_iteration2_marked.png) | ![](screenshots/evolution/fig15_current_design.png) |
+
+The A2 end state linked only two questions. A4 links all four through one selection (brush, pins, presets, sliders). We moved from a Plotly notebook to a standalone Vega-Lite page so it runs without Jupyter and supports brush, pins and sliders together.
+
+### (c) Evaluation: what A3 taught us
+
+A3 compared static small multiples with an interactive version (10 participants, 2 tasks, [report](../assignment3/report.md)): 16/20 correct (80%) static vs 20/20 (100%) interactive, mean time 36.4 s vs 33.4 s, identical medians (30.5 s). We claim no time benefit and no significance.
+
+| A3 static | A3 interactive | A3 accuracy |
+|---|---|---|
+| ![](screenshots/evolution/a3_static.png) | ![](screenshots/evolution/a3_interactive.png) | ![](screenshots/evolution/a3_accuracy.png) |
+
+| What A3 showed | Change in the final interface |
+|---|---|
+| P01, P04 struggled with axis numbers only on outer panels | Numbered axes on every chart |
+| P07 needed 75 s to learn the controls | "How to use" line, hints, labelled buttons, status line |
+| All 4 errors were on one static question (two thresholds) | Threshold sliders and per-restaurant counts (untested) |
+| Our density-line task was too hard to explain, so we dropped it | Guide lines kept, plus median density in numbers |
+
+Before/after images are in Task 1. We ran no A4 study, so these changes address observed problems but are unconfirmed. The Curio prototype taught us that selection must be a real interaction edge; the final interface keeps all selection in one shared `state` object.
+
+### (d) Findings: assumptions and new questions
+
+| We assumed | The data showed |
+|---|---|
+| Rankings answer "who has the most?" | Totals follow size: Casual Dining items have 2.6× the calories of Fast Food because they are 2.3× larger (F1) |
+| Fast Food is the unhealthy type | Densest type (245 cal per 100 g), but 2% of its items exceed 1,000 calories vs 60% in Casual Dining (F1) |
+| Types differ in what the food is made of | 14 to 19% of calories from protein everywhere; servings differ 2.9× (F2) |
+| Some restaurants are best value | Restaurant explains 16% of protein-per-dollar variance (F3) |
+| Sugar problems are desserts | Two Cheesecake Factory entrees beat the median dessert in total sugar but not per 100 g, 10.5 vs 27.5 g (F4) |
+
+| F1 | F2 | F3 | F4 | Open question |
+|---|---|---|---|---|
+| ![](screenshots/task2/f1_calories_at_least_1000.png) | ![](screenshots/task2/f2_composition.png) | ![](screenshots/task2/f3_value_and_pins.png) | ![](screenshots/task2/f4_sugar_and_pins.png) | ![](screenshots/task2/unresolved_fast_casual.png) |
+
+**New questions:** Is type a real driver or just our restaurants (needs at least five per type)? Where does the sugar in large entrees come from (we have totals only)? Does protein per dollar still stand out once calories are considered? Do results hold with full menus and prices from several locations?
+
+**How our approach changed:** from ranking to explaining; from averages to individual items; from sketches made before seeing the data to designs shaped by it; from "is interaction better?" to "can people find and use it?"; from one view per question to linked views.
+
+---
 
