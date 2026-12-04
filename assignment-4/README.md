@@ -1,7 +1,15 @@
 # Assignment 4: Findings
 
-**Menu Explorer**, a linked visual analytics interface for the 98 menu items from 7 restaurants we collected in Assignment 1. Open [`app/index.html`](app/index.html) in a browser to use it (Download it locally first)
+**Menu Explorer**, a linked visual analytics interface for the 98 menu items from 7 restaurants we collected in Assignment 1.
 
+## How to run it
+
+**Option 1: live page (nothing to install or download).** Open https://muhkhan408.github.io/CS424-Assignement2/assignment-4/app/ in Chrome, Edge or Firefox.
+
+**Option 2: run it locally.** The interface is a static web page with no dependencies to install. Do not open `app/index.html` from the GitHub file viewer or download that one file alone: it needs `style.css`, `app.js`, `data.js` and `lib/` beside it, and without them it shows as plain unstyled text.
+1. On the [repository page](https://github.com/Muhkhan408/CS424-Assignement2) click **Code → Download ZIP** and unzip it (or run `git clone https://github.com/Muhkhan408/CS424-Assignement2.git`).
+2. Open the folder `assignment-4/app/` and double-click `index.html` (or drag it into the browser).
+3. If the browser blocks local files, run `python -m http.server 8000` inside `assignment-4/app` and open http://localhost:8000.
 
 
 **Contents:** [Task 1](#task-1-final-visual-analytics-interface) · [Task 2](#task-2-investigating-the-data) · [Task 3](#task-3-evolution-of-the-project) · [Task 4](#task-4-development-process-and-individual-contributions) · [Extra credit](#extra-credit-interactive-clustering-of-size-and-density)
